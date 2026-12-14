@@ -1,0 +1,5 @@
+episode,od_pairs,od_pairs_in_baseline,od_pairs_continuing,share_od_pairs_continuing,share_baseline_flights_on_continuing,baseline_flights_matched,event_flights_matched,baseline_flights_per_day,event_flights_per_day,change_per_day,od_pairs_at_least_daily,od_change_median,od_change_q25,od_change_q75,share_baseline_flights_operator_continuing
+2025,closure-exposed,1151,1066,0.926,0.981,10107,8032,1684.5,1606.4,-0.046,686,0.0,-0.1,0.02,0.973
+2025,unexposed,3200,2994,0.936,0.986,29438,24966,4906.3,4993.2,0.018,1394,0.0,-0.067,0.05,0.977
+2026,closure-exposed,588,432,0.735,0.892,3882,2785,554.6,557.0,0.004,190,-0.02,-0.286,0.074,0.886
+2026,unexposed,2378,2035,0.856,0.965,21107,14381,3015.3,2876.2,-0.046,758,-0.016,-0.16,0.036,0.952

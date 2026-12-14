@@ -1,0 +1,13 @@
+episode,floor_quantile,reference,event_flights,event_flights_common_cells,coverage,baseline_flights,cells_event,cells_common,median_residual_event_nm,median_residual_event_common_nm,median_residual_baseline_unweighted_nm,median_residual_baseline_reweighted_nm,share_positive_event,share_positive_baseline,difference_nm,difference_lo_nm,difference_hi_nm
+2025,0.01,baseline flights of the same exposed OD pairs outside S0,8032,7979,0.993,2187,39,29,15.5,15.5,10.4,13.9,0.973,0.979,1.6,,
+2025,0.01,all positive-clearance baseline flights,8032,8031,1.0,31074,39,38,15.5,15.5,58.1,35.6,0.973,0.99,-20.1,,
+2025,0.05,baseline flights of the same exposed OD pairs outside S0,8032,7979,0.993,2187,39,29,9.8,9.8,7.6,9.7,0.896,0.898,0.0,-0.3,2.3
+2025,0.05,all positive-clearance baseline flights,8032,8031,1.0,31074,39,38,9.8,9.8,48.7,25.3,0.897,0.951,-15.5,-25.1,-11.9
+2025,0.1,baseline flights of the same exposed OD pairs outside S0,8032,7979,0.993,2187,39,29,6.3,6.3,6.3,6.2,0.797,0.789,0.0,,
+2025,0.1,all positive-clearance baseline flights,8032,8031,1.0,31074,39,38,6.3,6.3,30.5,19.1,0.798,0.902,-12.8,,
+2026,0.01,baseline flights of the same exposed OD pairs outside S0,2781,2601,0.935,1273,34,22,12.5,12.8,12.6,16.4,0.942,0.968,-3.7,,
+2026,0.01,all positive-clearance baseline flights,2781,2733,0.983,22103,34,29,12.5,12.6,82.3,16.5,0.922,0.99,-3.9,,
+2026,0.05,baseline flights of the same exposed OD pairs outside S0,2781,2601,0.935,1273,34,22,9.9,11.8,12.0,13.6,0.854,0.896,-1.9,-6.7,0.4
+2026,0.05,all positive-clearance baseline flights,2781,2733,0.983,22103,34,29,9.9,10.0,80.0,13.7,0.837,0.952,-3.7,-16.3,-0.3
+2026,0.1,baseline flights of the same exposed OD pairs outside S0,2781,2601,0.935,1273,34,22,1.6,2.3,0.7,0.4,0.729,0.825,1.9,,
+2026,0.1,all positive-clearance baseline flights,2781,2733,0.983,22103,34,29,1.6,1.8,56.3,6.6,0.718,0.905,-4.8,,

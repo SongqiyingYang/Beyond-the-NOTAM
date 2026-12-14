@@ -1,0 +1,3 @@
+episode,exposed_od_pairs,od_pairs_compared,share_event_flights,median_od_change_nm,od_change_q25_nm,od_change_q75_nm,share_od_pairs_outward
+2025,1066,211,0.379,0.02,-0.27,2.27,0.55
+2026,432,118,0.517,0.17,-0.75,6.0,0.602

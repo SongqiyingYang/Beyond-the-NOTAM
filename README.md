@@ -1,10 +1,11 @@
 # Beyond the NOTAM: Supplementary Repository
 
-Supplementary material for the paper *Beyond the NOTAM: Revealed Airspace-Avoidance Behaviour During Major Airspace Closures*.
+Supplementary material for the paper *Beyond the NOTAM: Revealed Airspace-Avoidance Behaviour During Major Airspace Closures* by Songqiying Yang, Obadah Wali, and Eric Feron (King Abdullah University of Science and Technology).
 
 The paper uses before-and-after commercial flight trajectories from two conflict-related airspace-closure episodes in the Middle East (June 2025 and March 2026). It measures the routing response beyond the published closure boundary with three tools: a revealed avoidance profile, a baseline-revealed structural floor, and operator-relative standoff along the detour arcs around the closure. This repository contains two parts:
 
 - **`tables/`**: the results behind the main text and the sensitivity analyses referred to in the paper;
+- **`figures/`**: two figures for the additional analyses of Section S6;
 - **`code/`**: the code that produces these tables and Figs. 5–8 from flight trajectories.
 
 All tables are aggregate results. No flight-level data are included (see [Data availability](#data-availability)).
@@ -35,6 +36,18 @@ Section, equation, figure, and table numbers refer to the paper.
 | `tables/S4_3_reference_arcs.csv` | OD pairs with a reference arc and flights with a boundary-distance profile | Sec. III-C |
 | **S5. Sensitivity analyses** | | |
 | `tables/S5_1_robustness_variants.csv` | Headline quantities under airport trimming and the alternative OMAE codings | Secs. II-D, III-D |
+| **S6. Additional analyses** | | |
+| `tables/S6_1_matched_baseline_window.csv` | Profile summaries with a five-day baseline window matched by day of the week | Secs. II-D, IV-A |
+| `tables/S6_2_matched_window_profiles.csv` | $\widehat h(d)$ with 95% intervals under the matched baseline windows | Sec. IV-A |
+| `tables/S6_3_traffic_volumes.csv` | Flights per day and continuity of OD pairs between the two periods | Sec. II-E, Table I |
+| `tables/S6_4_baseline_residual_comparison.csv` | Median residual standoff of event-period flights and of baseline flights | Sec. IV-B |
+| `tables/S6_5_baseline_residual_cells.csv` | The same comparison by boundary cell | Sec. IV-B |
+| `tables/S6_6_within_od_clearance_change.csv` | Change in median clearance within OD pairs | Sec. IV-B |
+| `tables/S6_7_reference_outline_geometry.csv` | Reference outline compared with $S_0$; flights between the two | Sec. III-C |
+| `tables/S6_8_standoff_metric_rank_correlations.csv` | Cross-event rank correlations with $m_f$ and with $c_f$ | Sec. IV-C |
+| `tables/S6_9_operator_standoff_cf.csv` | Operator-relative standoff computed from $m_f$ and from $c_f$ | Sec. IV-C |
+| `figures/S6_1_matched_baseline_window.pdf` | Profiles under the main and matched baseline windows | Sec. IV-A |
+| `figures/S6_3_cell_residual_comparison.pdf` | Event-period against baseline median residual by boundary cell | Sec. IV-B |
 | **Code** | | |
 | `code/` | Reproduction code; see [`code/README.md`](code/README.md) | Secs. II–III |
 
@@ -130,7 +143,7 @@ The closure-exposed profile is monotone under all seven. $d_{1/2}$ ranges from 4
 | 2025 | 20.2 NM | 3.2 NM | 9.8 NM [9.3, 9.9] | 10.3% |
 | 2026 | 21.9 NM | 7.6 NM | 9.9 NM [6.8, 13.1] | 17.3% |
 
-**Sensitivity (`S3_4`, `S3_5`).** The median residual standoff is positive under every floor quantile, eligibility rule, and cell size examined, but its value depends on these choices.
+**Sensitivity (`S3_4`, `S3_5`).** The median residual standoff is positive under every floor quantile, eligibility rule, and cell size examined, but its value depends on these choices. A positive median is expected of any traffic that passes outside the closure, because the floor is a low quantile; Section S6.3 compares it with the residual of baseline flights.
 
 | Choice varied | 2025 | 2026 |
 |---|---|---|
@@ -207,9 +220,108 @@ For each variant and affected episode the table reports the exposed sample, the 
 
 The closure-exposed profile is monotone and the median residual standoff is positive in every variant. Under the OMAE codings, flights that passed around the United Arab Emirates are measured against more distant parts of the closure, which raises $d_{1/2}$ and the residual standoff.
 
+## S6. Additional analyses
+
+These analyses were added in the final version of the paper. They use the estimators of Sections S2–S4 without change; only the samples or the standoff metric differ, as described below.
+
+### S6.1 Matched baseline window (`S6_1`, `S6_2`)
+
+The baseline windows of the main specification (6 and 7 days) are longer than the evaluation windows (5 days). Here the baseline is restricted to the five days with the same days of the week as the evaluation window: 6–10 June 2025 and 23–27 February 2026. The evaluation windows are unchanged.
+
+- **Exposure fixed:** closure exposure and the OD-pair weights $n_o^B$ are those of the main specification; only the baseline clearance shares are recomputed.
+- **Exposure redefined:** closure exposure, the set of common OD pairs, and the weights are all recomputed from the matched baseline.
+
+| Episode | Baseline window | OD pairs | $\widehat h(10.8)$ | $\widehat h(108.0)$ | $d_{1/2}$ (NM) | $\sigma$ (NM) | Weighted RMSE ratio, hard / exponential |
+|---|---|---|---|---|---|---|---|
+| 2025 | Main | 1,066 | 0.605 | 0.017 | 49.0 [46.7, 54.1] | 24.8 | 4.5 |
+| 2025 | Matched, exposure fixed | 1,056 | 0.611 | 0.019 | 50.2 [47.3, 56.0] | 25.4 | 4.3 |
+| 2025 | Matched, exposure redefined | 1,051 | 0.611 | 0.020 | 50.0 [47.3, 56.1] | 25.4 | 4.3 |
+| 2026 | Main | 432 | 0.569 | 0.024 | 40.5 [38.3, 54.9] | 28.6 | 7.9 |
+| 2026 | Matched, exposure fixed | 421 | 0.572 | 0.029 | 48.7 [38.6, 55.3] | 29.7 | 8.0 |
+| 2026 | Matched, exposure redefined | 409 | 0.582 | 0.029 | 41.9 [38.3, 54.8] | 29.2 | 7.5 |
+
+The closure-exposed profile is monotone in every row. In 2026 the profile is flat near half of its 27.0-NM value, so the point estimate of $d_{1/2}$ moves between 40.5 and 48.7 NM; all values lie inside the interval of the main specification. This table comes from a separate bootstrap run. Its intervals, and the error ratios that depend on the bootstrap weights, therefore differ slightly from `S2_2` (for 2025, a ratio of 4.45 in both runs, shown as 4.5 here and 4.4 there).
+
+`figures/S6_1_matched_baseline_window` shows the three profiles of each episode; its legend labels them `original` (main), `fixed`, and `redefined`.
+
+### S6.2 Traffic volumes (`S6_3`)
+
+Counts follow the sample of Table I. Exposure is determined from the baseline period. An OD pair is *continuing* when it also has event-period flights; only continuing pairs enter the analysis.
+
+| | 2025 exposed | 2025 unexposed | 2026 exposed | 2026 unexposed |
+|---|---|---|---|---|
+| OD pairs in the baseline | 1,151 | 3,200 | 588 | 2,378 |
+| Share continuing | 92.6% | 93.6% | 73.5% | 85.6% |
+| Share of baseline flights on continuing pairs | 98.1% | 98.6% | 89.2% | 96.5% |
+| Baseline flights on continuing pairs | 10,107 | 29,438 | 3,882 | 21,107 |
+| Event-period flights on continuing pairs | 8,032 | 24,966 | 2,785 | 14,381 |
+| Flights per day, baseline → event | 1,685 → 1,606 | 4,906 → 4,993 | 555 → 557 | 3,015 → 2,876 |
+| Change in flights per day | −4.6% | +1.8% | +0.4% | −4.6% |
+
+- `od_change_median`, `od_change_q25`, and `od_change_q75` describe the change in flights per day across the OD pairs with at least one baseline flight per day.
+- `share_baseline_flights_operator_continuing` is the share of baseline flights whose OD pair and operator both appear in the event period.
+
+In 2026, 26.5% of the baseline-exposed OD pairs, carrying 10.8% of their baseline flights, had no event-period flights. The results of the paper describe the OD pairs that continued to operate.
+
+### S6.3 Residual standoff of baseline flights (`S6_4`, `S6_5`, `S6_6`)
+
+The floors of Section S3 are applied without change to baseline flights, and their residual standoff is compared with that of the closure-exposed event-period flights. Two baseline references are used:
+
+- **Same exposed OD pairs:** baseline flights of the closure-exposed OD pairs that did not enter $S_0$. This is the reference reported in the paper.
+- **All baseline flights:** every positive-clearance baseline flight, which is the sample from which the floors are estimated.
+
+Baseline flights are reweighted to the distribution of event-period flights over boundary cells: a baseline flight in cell $a$ has weight $\pi_E(a)/n_B(a)$, where $\pi_E(a)$ is the share of event-period flights anchored to cell $a$ and $n_B(a)$ the number of reference flights there. Cells without reference flights have no common support; the event-period median is recomputed on the cells common to both periods (`median_residual_event_common_nm`, `coverage`). Intervals are 95% percentile intervals from 1,000 bootstrap replications clustered by OD pair, with the floors held fixed.
+
+| Main specification ($q = 0.05$) | 2025 | 2026 |
+|---|---|---|
+| Event-period median residual, all cells | 9.8 NM | 9.9 NM |
+| **Reference: same exposed OD pairs** | 2,187 flights | 1,273 flights |
+| Event-period flights in common cells | 99.3% | 93.5% |
+| Event-period median residual, common cells | 9.8 NM | 11.8 NM |
+| Baseline median residual, unweighted / reweighted | 7.6 / 9.7 NM | 12.0 / 13.6 NM |
+| Event − baseline | 0.0 NM [−0.3, 2.3] | −1.9 NM [−6.7, 0.4] |
+| **Reference: all baseline flights** | 31,074 flights | 22,103 flights |
+| Baseline median residual, reweighted | 25.3 NM | 13.7 NM |
+| Event − baseline | −15.5 NM [−25.1, −11.9] | −3.7 NM [−16.3, −0.3] |
+
+- **Other floor quantiles.** With the first reference, the difference is +1.6 NM ($q = 0.01$) and 0.0 NM ($q = 0.10$) in 2025, and −3.7 NM and +1.9 NM in 2026. `S6_4` gives point estimates for these quantiles; intervals were computed for $q = 0.05$ only.
+- **By cell (`S6_5`).** The table lists the cells with a floor and event-period flights. Among the cells with at least 20 flights in both samples, the median difference against the first reference is 0.0 NM over 11 cells in 2025 and 0.1 NM over 8 cells in 2026. `figures/S6_3_cell_residual_comparison` plots these cells for both references.
+- **Within OD pairs (`S6_6`).** For the OD pairs with at least three baseline flights outside $S_0$ and three event-period flights, the median change in the OD-pair median clearance is 0.02 NM (211 pairs, 38% of event-period flights) in 2025 and 0.17 NM (118 pairs, 52%) in 2026.
+
+The event-period residual standoff is therefore not distinguishable from that of baseline flights of the same OD pairs that already passed outside the closure. Exposure is defined at the level of the OD pair, so the comparison does not identify which individual flights were rerouted; the first reference covers the 22% (2025) and 33% (2026) of baseline flights on exposed pairs that did not enter $S_0$.
+
+### S6.4 Reference outline and standoff metric (`S6_7`, `S6_8`, `S6_9`)
+
+**Outline (`S6_7`).** The reference outline is the morphological closing of $S_0$ with radius 108.0 NM, simplified with a tolerance of 1.1 NM. It lies on or outside the boundary of $S_0$ and bridges its concavities.
+
+| | 2025 | 2026 |
+|---|---|---|
+| Area of the outline relative to $S_0$ | 1.046 | 1.041 |
+| Share of the outline farther than 5.4 NM from $S_0$ | 30.8% | 29.2% |
+| Largest distance from the outline to $S_0$ | 36.5 NM | 36.5 NM |
+| Comparable flights of the 24 operators | 1,710 | 1,269 |
+| Flights with at least three trajectory points between the outline and $S_0$ | 96 (5.6%) | 49 (3.9%) |
+
+The flights between the outline and $S_0$ are concentrated in two operators serving Beirut and Amman (MEA and RJA). For these flights the rank correlation between $m_f$ and $c_f$ is 0.54 (2025) and 0.30 (2026), against 0.90 and 0.81 for the other flights.
+
+**Standoff metric (`S6_8`, `S6_9`).** The operator comparison is repeated on the same flights and OD-pair × detour-direction groups with the minimum clearance $c_f$ from $S_0$ (Eq. 1) in place of $m_f$, and again after excluding the flights between the outline and $S_0$. $p$-values come from 2,000 within-group permutations (two-sided).
+
+| Sample | Metric | Operators | $\rho_S$ | $p$ |
+|---|---|---|---|---|
+| All comparable flights | $m_f$ (paper) | 24 | 0.32 | 0.17 |
+| All comparable flights | $c_f$ | 24 | 0.34 | 0.14 |
+| Excluding flights between the outline and $S_0$ | $m_f$ | 21 | 0.15 | 0.55 |
+| Excluding flights between the outline and $S_0$ | $c_f$ | 21 | 0.20 | 0.41 |
+
+- The $p$-value for $m_f$ differs from the 0.15 reported in the paper only through Monte Carlo error of the permutation test.
+- `S6_8` also reports the minimum distance to the reference arc on the common segment, which is not $c_f$: its correlation is 0.15 ($p = 0.53$).
+- Within an episode, the operator-relative standoff from $m_f$ and from $c_f$ (`S6_9`) have rank correlations of 0.76 (2025) and 0.52 (2026).
+
+The association is positive under both metrics and not significant. It weakens when the flights between the outline and $S_0$ are excluded, which removes three operators from the panel.
+
 ## Code
 
-[`code/`](code/) contains the code that computes every table in S2–S5 and Figs. 5–8 from flight trajectories, flight metadata, and FIR polygons. It reads the closure calendar from `tables/S1_1_closure_calendar.csv`. [`code/README.md`](code/README.md) describes the required inputs, the commands for the main specification and the sensitivity variants, and the random-number settings.
+[`code/`](code/) contains the code that computes every table in S2–S5 and Figs. 5–8 from flight trajectories, flight metadata, and FIR polygons. It reads the closure calendar from `tables/S1_1_closure_calendar.csv`. [`code/README.md`](code/README.md) describes the required inputs, the commands for the main specification and the sensitivity variants, and the random-number settings. The additional analyses of Section S6 apply the same estimators to the samples described there; their scripts are not included in this release.
 
 ## Data availability
 
@@ -219,4 +331,4 @@ The FIR boundaries used in the paper come from public sources: the eurocontrol-a
 
 ## Citation
 
-Citation details will be added after the review process.
+S. Yang, O. Wali, and E. Feron, "Beyond the NOTAM: Revealed Airspace-Avoidance Behaviour During Major Airspace Closures," 2027. Full publication details will be added when the proceedings are available.

@@ -1,0 +1,6 @@
+sample,standoff_metric,operators,rho_s,p_two_sided
+all comparable flights,m_f (mean of the nearest 20% of arc samples; paper),24,0.322,0.165
+all comparable flights,minimum distance to the reference arc on the common segment,24,0.145,0.53
+all comparable flights,c_f (minimum clearance from S0),24,0.338,0.141
+excluding flights between the outline and S0,m_f (mean of the nearest 20% of arc samples; paper),21,0.151,0.545
+excluding flights between the outline and S0,c_f (minimum clearance from S0),21,0.199,0.41
